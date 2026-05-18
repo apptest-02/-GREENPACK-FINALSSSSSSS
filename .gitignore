@@ -45,7 +45,6 @@ Thumbs.db
 *.user
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -53,3 +52,5 @@ Thumbs.db
 # Test artifacts
 *.db
 test_greenpack.db
+config.bat
+node_modules

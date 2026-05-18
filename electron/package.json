@@ -7,8 +7,8 @@
   "private": true,
   "main": "dist/main.js",
   "scripts": {
-    "dev": "concurrently \"tsc --watch\" \"electron . --dev\"",
-    "build": "tsc",
+    "dev": "node init && concurrently \"tsc --watch\" \"electron . --dev\"",
+    "build": "node init && tsc",
     "dist-win": "npm run build && electron-builder --win",
     "dist-win-portable": "npm run build && electron-builder --win portable"
   },
@@ -25,7 +25,7 @@
   "build": {
     "appId": "com.auratechlabs.greenpackpro",
     "productName": "Greenpack Pro",
-    "copyright": "© 2025 Aura Tech Labs",
+    "copyright": "\u00a9 2025 Aura Tech Labs",
     "directories": {
       "output": "dist-electron"
     },
@@ -37,17 +37,26 @@
       {
         "from": "../backend/dist/greenpack_engine",
         "to": "engine/greenpack_engine",
-        "filter": ["**/*"]
+        "filter": [
+          "**/*"
+        ]
       },
       {
         "from": "../frontend/dist",
         "to": "frontend",
-        "filter": ["**/*"]
+        "filter": [
+          "**/*"
+        ]
       }
     ],
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "assets/greenpack.ico",
       "requestedExecutionLevel": "requireAdministrator",
